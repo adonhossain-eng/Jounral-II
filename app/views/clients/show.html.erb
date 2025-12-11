@@ -1,0 +1,36 @@
+<div style="border: 5px solid #ccc; padding: 20px; border-radius: 10px;">
+    <a href="<%= clients_path %>" style="margin-top: 20px;">&#8617; Back to All Clients</a>
+    <div style="margin: 20px; text-align: center;">
+        <h2><%= @client.name %></h2>
+
+        <% if @client.image.attached? %>
+            <%= image_tag @client.image, style: 'max-width: 300px;' %>
+        <% else %>
+            <p>No image uploaded.</p>
+        <% end %>
+        <p><%= @client.overview %></p>
+        <br>
+        <p><em>Last updated: <%= @client.updated_at %></em></p>
+    </div>
+
+    <div>
+        <h3>Projects Associated with <%= @client.name %>:</h3>
+        <% if @client.projects.any? %>
+            <% @client.projects.each do |project| %>
+                <div class="card" style="width: 18rem;">
+                    <div class="card-body">
+                        <h5 class="card-title"><%= project.name %></h5>
+                        <p class="card-text"><%= project.overview %></p>
+                        <a href=<%= show_project_path(project) %> class="btn btn-primary">See more</a>
+                    </div>
+                </div>
+            <% end %>
+        <% else %>
+            <p>No projects associated with this client.</p>
+        <% end %>
+    </div>
+
+    <br>
+    <h1>DANGER ZONE:</h1>
+    <%= button_to "Delete Client", @client, method: :delete, class: "btn btn-danger" %>
+</div>

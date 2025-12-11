@@ -1,0 +1,29 @@
+<div>
+    <h1 style="text-align: center;">All Clients</h1>
+    <%= link_to "Create new entry", new_client_path, class: "btn btn-light" %>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th></th>
+                <th>Name</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% @clients.each do |client| %>
+            <tr>
+                <td><%= image_tag client.image, style: 'max-width: 100px;' %></td>
+                <td><%= client.name %></td>
+                <td><%= link_to "View", show_client_path(client), class: "btn btn-primary" %></td>
+                <td><%= link_to "Edit", edit_client_path(client), class: "btn btn-warning", data: {turbo: false} %></td>
+            <% end %>
+            </tr>
+
+            <% if @clients.length == 0 %>
+                <tr>
+                    <td colspan="3" style="text-align: center;">No clients found.</td>
+                </tr>
+            <% end %>
+        </tbody>
+    </table>
+</div>

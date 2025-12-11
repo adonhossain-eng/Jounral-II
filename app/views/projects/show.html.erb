@@ -1,0 +1,26 @@
+<div style="border: 5px solid #ccc; padding: 20px; border-radius: 10px;">
+    <a href="<%= projects_path %>" style="margin-top: 20px;">&#8617; Back to All Projects</a>
+    <div style="margin: 20px; text-align: center;">
+        <h2><%= @project.name %></h2>
+        <p><%= @project.overview %></p>
+        <p><%= link_to @project.client.name, show_client_path(@project.client) %></p>
+
+        <h3>Assigned Members:</h3>
+        <% if @project.member_projects.any? %>
+        <ul>
+            <% @project.member_projects.each do |mem_proj| %>
+                <li><%= link_to mem_proj.member.name, show_member_path(mem_proj.member) %>, <%= mem_proj.member.role %></li>
+            <% end %>
+        </ul>
+        <p><em>Last updated: <%= @project.updated_at %></em></p>
+        <% else %>
+            <p>No members assigned.</p>
+        <% end %>
+        <br>
+    </div>
+
+    <br>
+    <h1>DANGER ZONE:</h1>
+    <br>
+    <%= button_to "Delete Client", @project, method: :delete, class: "btn btn-danger" %>
+</div>

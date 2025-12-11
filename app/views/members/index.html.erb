@@ -1,0 +1,41 @@
+<div>
+    <h1 style="text-align: center;">All Members</h1>
+    <%= link_to "Add New Member", new_member_path, class: "btn btn-light" %>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>CV</th>
+                <th>Role</th>
+                <th>Line Manager</th>
+                <th>Practice</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% @members.each do |member| %>
+            <tr>
+                <td><%= member.name %></td>
+                <td><%= member.email %></td>
+                <td><%= link_to "CV", member.cv_link %></td>
+                <td><%= member.role %></td>
+                <td><%= member.manager_email %></td>
+                <% if member.practice %>
+                    <td><%= member.practice.name %></td>
+                <% else %>
+                    <td>N/A</td>
+                <% end %>
+                <td><%= link_to "View", show_member_path(member), class: "btn btn-primary" %></td>
+                <td><%= link_to "Edit", edit_member_path(member), class: "btn btn-warning", data: {turbo: false} %></td>
+            <% end %>
+            </tr>
+
+            <% if @members.length == 0 %>
+                <tr>
+                    <td colspan="7" style="text-align: center;">No members found.</td>
+                </tr>
+            <% end %>
+        </tbody>
+    </table>
+</div>

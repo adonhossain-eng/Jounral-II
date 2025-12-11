@@ -1,0 +1,29 @@
+<div>
+    <h1 style="text-align: center;">All Practices</h1>
+    <%= link_to "Add New Practice", new_practice_path, class: "btn btn-light" %>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% @practices.each do |pract| %>
+            <tr>
+                <td><%= pract.name %></td>
+                <td><%= pract.description %></td>
+                <td><%= link_to "View", show_practice_path(pract), class: "btn btn-primary" %></td>
+                <td><%= link_to "Edit", edit_practice_path(pract), class: "btn btn-warning", data: {turbo: false} %></td>
+            <% end %>
+            </tr>
+
+            <% if @practices.length == 0 %>
+                <tr>
+                    <td colspan="4" style="text-align: center;">No members found.</td>
+                </tr>
+            <% end %>
+        </tbody>
+    </table>
+</div>

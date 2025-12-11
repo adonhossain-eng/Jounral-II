@@ -1,0 +1,31 @@
+<div>
+    <h1 style="text-align: center;">New Project</h1>
+    <%= form_with(model: @project) do |form| %>
+        <div class="form-group">
+            <%= form.label :name %>
+            <%= form.text_field :name, class: "form-control" %>
+       
+            <%= form.label :overview %>
+            <%= form.text_area :overview, class: "form-control" %>
+
+            <%= form.label :lead_email %>
+            <%= form.text_field :lead_email, class: "form-control" %>
+
+            <%= form.label :client_id, "Client" %>
+            <%= form.collection_select(
+                :client_id,
+                Client.all,
+                :id,
+                :name,
+                { prompt: "Select a Client" },
+                { class: "form-control" }
+            ) %>
+        </div>
+        <br>
+        <div class="form-group">
+            <%= form.submit "Add Project", class: "btn btn-primary" %>
+        </div>
+        <br>
+    <% end %>
+    <a href="<%= clients_path %>" style="margin-top: 20px;">&#8617; Back to All Clients</a>
+</div>

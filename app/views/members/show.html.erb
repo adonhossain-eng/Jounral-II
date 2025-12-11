@@ -1,0 +1,40 @@
+<div style="border: 5px solid #ccc; padding: 20px; border-radius: 10px;">
+    <a href="<%= members_path %>" style="margin-top: 20px;">&#8617; Back to All Members</a>
+    <div style="margin: 20px; text-align: center;">
+        <h2><%= @member.name %></h2>
+        <p><%= @member.email %></p>
+        <p><a href="<%= @member.cv_link %>" target="_blank">Curriculum Vitae</a></p>
+        <p>Role: <%= @member.role %></p>
+        <p>Manager Email: <%= @member.manager_email %></p>
+        <br>
+        <p><em>Last updated: <%= @member.updated_at %></em></p>
+
+        <h2>Projects Involved:</h2>
+        <%= link_to "Assign a Project", new_member_project_path, class: "btn btn-light" %>
+        <% if @member.member_projects.any? %>
+            <% @member.member_projects.each do |mem_proj| %>
+                <div class="card" style="width: 18rem;">
+                    <% if mem_proj.project.client.image.attached? %>
+                        <%= image_tag mem_proj.project.client.image, style: 'max-width: 150px; text-align: center;' %>
+                    <% end %>
+                    <div class="card-body">
+                        <h5 class="card-title"><%= mem_proj.project.name %></h5>
+                        <h6 class="card-subtitle mb-2 text-muted"><%= mem_proj.start_date %> to <%= mem_proj.end_date %></h6>
+                        <p class="card-text" style="text-align: left;">
+                            <%= truncate(mem_proj.project.overview, length: 150) %>...
+                        </p>
+                        <a href=<%= show_project_path(mem_proj.project) %> class="btn btn-primary">See more</a>
+                        <a href=<%= edit_member_project_path(mem_proj) %> class="btn btn-secondary">Edit Assignment</a>
+                    </div>
+                </div>
+            <% end %>
+        <% else %>
+            <p>No projects assigned.</p>
+        <% end %>
+    </div>
+
+    <br> <br>
+    <h1>DANGER ZONE:</h1>
+    <br>
+    <%= button_to "Delete Member", @member, method: :delete, class: "btn btn-danger" %>
+</div>

@@ -1,0 +1,25 @@
+<div style="border: 5px solid #ccc; padding: 20px; border-radius: 10px;">
+    <a href="<%= practices_path %>" style="margin-top: 20px;">&#8617; Back to All Practices</a>
+    <div style="margin: 20px; text-align: center;">
+        <h2><%= @practice.name %></h2>
+        <p><%= @practice.description %></p>
+        <br>
+        <h3>Members in this Practice:</h3>
+        <% if @practice.members.any? %>
+            <ul>
+                <% @practice.members.each do |member| %>
+                    <li><%= link_to member.name, show_member_path(member) %>, <%= member.role %></li>
+                <% end %>
+            </ul>
+        <% else %>
+            <p>No members assigned to this practice.</p>
+        <% end %>
+        <br>
+        <p><em>Last updated: <%= @practice.updated_at %></em></p>
+    </div>
+
+    <br>
+    <h1>DANGER ZONE:</h1>
+    <br>
+    <%= button_to "Delete Practice", @practice, method: :delete, class: "btn btn-danger" %>
+</div>

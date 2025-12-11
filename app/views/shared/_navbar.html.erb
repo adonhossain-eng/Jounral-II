@@ -1,0 +1,25 @@
+<nav class="navbar navbar-expand-lg" style="background-color: #005399;" data-bs-theme="dark">
+ <div class="navbar-nav" style="margin-left: 20px;">
+   <a href=<%= root_path %> class="navbar-brand">
+    <img src="/assets/solirius_logo.jpg" alt="Solirius Logo" style="height:45px;">
+    Practice Hub
+   </a>
+
+   <div class="nav-item">
+     <%= link_to "Feed", root_path, class: "nav-link active" %>
+   </div>
+   <div class="nav-item">
+     <%= link_to "Clients", clients_path, class: "nav-link active" %>
+   </div>
+   <div class="nav-item">
+     <%= link_to "Projects", projects_path, class: "nav-link active" %>
+   </div>
+   <div class="nav-item">
+     <%= link_to "Members", members_path, class: "nav-link active" %>
+   </div>
+   <div class="nav-item">
+     <%= link_to "Practices", practices_path, class: "nav-link active" %>
+   </div>
+
+ </div>
+</nav>

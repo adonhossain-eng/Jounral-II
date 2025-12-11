@@ -1,0 +1,37 @@
+<div>
+    <h1 style="text-align: center;">Edit Member Details</h1>
+    <%= form_with(model: @member) do |form| %>
+        <div class="form-group">
+            <%= form.label :name %>
+            <%= form.text_field :name, class: "form-control" %>
+
+            <%= form.label :email %>
+            <%= form.text_field :email, class: "form-control" %>
+
+            <%= form.label :cv_link %>
+            <%= form.text_field :cv_link, class: "form-control" %>
+
+            <%= form.label :role %>
+            <%= form.text_field :role, class: "form-control" %>
+
+            <%= form.label :manager_email %>
+            <%= form.text_field :manager_email, class: "form-control" %>
+
+            <%= form.label :practice_id %>
+            <%= form.collection_select(
+                :practice_id,
+                Practice.all,
+                :id,
+                :name,
+                { prompt: "Select Practice" },
+                { class: "form-control category-select" }
+            ) %>
+        </div>
+        <br>
+        <div class="form-group">
+            <%= form.submit "Update Member Details", class: "btn btn-primary" %>
+        </div>
+        <br>
+    <% end %>
+    <a href="<%= members_path %>" style="margin-top: 20px;">&#8617; Back to All Members</a>
+</div>

@@ -1,0 +1,19 @@
+<div>
+    <h1 style="text-align: center;">New Entry</h1>
+    <%= form_with(model: @entry) do |form| %>
+        <div class="form-group">
+            <%= form.label :title %>
+            <%= form.text_field :title, class: "form-control" %>
+        </div>
+        <div class="form-group">
+            <%= form.label :content %>
+            <%= form.text_area :content, class: "form-control" %>
+        </div>
+        <br>
+        <div class="form-group">
+            <%= form.submit "Create Entry", class: "btn btn-primary" %>
+        </div>
+        <br>
+    <% end %>
+    <a href="<%= entries_path %>" style="margin-top: 20px;">&#8617; Back to Entries</a>
+</div>

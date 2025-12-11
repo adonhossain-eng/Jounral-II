@@ -10,5 +10,24 @@ Rails.application.routes.draw do
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
 
   # Defines the root path route ("/")
-  # root "posts#index"
+  root "entries#index"
+  resources :entries, only: [:index, :new, :create, :destroy, :view, :edit, :update]
+  get 'entries/view/:id', to: 'entries#view', as: 'view_entry'
+
+  resources :clients, only: [:index, :new, :create, :destroy, :view, :edit, :update]
+  get 'clients/show/:id', to: 'clients#show', as: 'show_client'
+
+  resources :projects, only: [:index, :new, :create, :destroy, :view, :edit, :update]
+  get 'projects/show/:id', to: 'projects#show', as: 'show_project'
+
+  resources :members, only: [:index, :new, :create, :destroy, :view, :edit, :update]
+  get 'members/show/:id', to: 'members#show', as: 'show_member'
+
+  resources :updates, only: [:index, :new, :create, :destroy, :view, :edit, :update]
+  get 'updates/view/:id', to: 'updates#view', as: 'view_update'
+
+  resources :practices, only: [:index, :new, :create, :destroy, :view, :edit, :update]
+  get 'practices/show/:id', to: 'practices#show', as: 'show_practice'
+
+  resources :member_projects, only: [:index, :new, :create, :destroy, :view, :edit, :update]
 end
