@@ -1,10 +1,18 @@
 class MembersController < ApplicationController
+  before_action :authenticate_user!
   def index
     @members = Member.all
   end
   
   def show
     @member = Member.find(params[:id])
+
+    @start_date = params[:start_date].present? ? Date.parse(params[:start_date]) : Date.current
+    @end_date = params[:end_date].present? ? Date.parse(params[:end_date]) : Date.current
+
+    respond_to do |format|
+      format.html
+    end
   end
   
   def new
@@ -44,6 +52,6 @@ class MembersController < ApplicationController
   private
 
   def member_params
-    params.require(:member).permit(:email, :name, :role, :practice_id, :manager_email, :cv_link)
+    params.require(:member).permit(:email, :name, :role, :practice_id, :manager_id, :cv_link, :image, :user_id, :level_id)
   end
 end

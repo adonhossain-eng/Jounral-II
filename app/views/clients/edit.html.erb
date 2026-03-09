@@ -1,19 +1,30 @@
+<script type="text/javascript">
+    document.title = "Edit Client - <%= @client.name %>";
+</script>
+
 <div>
     <h1 style="text-align: center;">Edit Client Details</h1>
     <%= form_with(model: @client) do |form| %>
         <div class="form-group">
             <%= form.label :name %>
-            <%= form.text_field :name, class: "form-control" %>
-        </div>
-        <div class="form-group">
+            <%= form.text_field :name, class: "form-control", :required => true %>
+        <br>
+            <%= form.label :image %>
+            <%= form.file_field :image, accept: "image/png, image/jpg, image/jpeg" %>
+            <p><b>Leave blank to keep existing logo</b></p>
+        <br>
             <%= form.label :overview %>
-            <%= form.text_area :overview, class: "form-control" %>
+            <%= form.text_area :overview, class: "form-control", :required => true %>
         </div>
         <br>
         <div class="form-group">
-            <%= form.submit "Update Client Details", class: "btn btn-primary" %>
+            <%= form.submit "Submit Changes", class: "btn btn-primary" %>
         </div>
         <br>
     <% end %>
     <a href="<%= clients_path %>" style="margin-top: 20px;">&#8617; Back to All Clients</a>
+    <br>
+    <h2>DANGER ZONE:</h2>
+    <%= button_to "Delete Client", @client, method: :delete, class: "btn btn-danger",
+     data: {turbo_confirm: "Are you sure you want to delete this?"}  %>
 </div>

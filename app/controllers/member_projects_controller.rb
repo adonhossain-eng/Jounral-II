@@ -1,20 +1,32 @@
 class MemberProjectsController < ApplicationController
+  before_action :authenticate_user!
   def new
     @member_project = MemberProject.new
-    @members = Member.all
+    @members = Member.where(id: current_user.member.id)
+      .or(Member.where(manager_id: current_user.member.id))
+      .or(Member.where(practice_id: current_user.member.practice_id))
     @projects = Project.all
+
+    if params[:project_id]
+      @member_project.project_id = params[:project_id]
+    end
+    if params[:member_id]
+      @member_project.member_id = params[:member_id]
+    end
+
+    respond_to do |format|
+      format.html
+    end
   end
 
   def edit
     @member_project = MemberProject.find(params[:id])
-    @members = Member.all
-    @projects = Project.all
   end
 
   def update
     @member_project = MemberProject.find(params[:id])
     if @member_project.update(member_project_params)
-      redirect_to member_path(@member_project.member), notice: "Member project assignment updated successfully."
+      redirect_to show_member_path(@member_project.member), notice: "Member project assignment updated successfully."
     else
       render :edit
     end
@@ -24,20 +36,17 @@ class MemberProjectsController < ApplicationController
     @member_project = MemberProject.new(member_project_params)
 
     if @member_project.save
-      redirect_to member_path(@member_project.member), notice: "Member project assignment created successfully."
+      redirect_to show_project_path(@member_project.project), notice: "Member project assignment created successfully."
     else
-      redirect_to member_path(@member_project.member), alert: "Failed to create member project assignment."
+      redirect_to show_project_path(@member_project.project), alert: "Failed to create member project assignment."
     end
   end
 
   def destroy
     @member_project = MemberProject.find(params[:id])
     member = @member_project.member
-    if @member_project.destroy
-      redirect_to member_path(member), notice: "Member project assignment removed successfully."
-    else
-      redirect_to member_path(member), alert: "Failed to remove member project assignment."
-    end
+    @member_project.destroy
+    redirect_to show_member_path(member), notice: "Member project assignment removed successfully."
   end
 
   private

@@ -1,0 +1,77 @@
+<script type="text/javascript">
+    function statusByDates(member_projects, startDate, endDate) {
+        const start = new Date(startDate);
+        const end = new Date(endDate);
+        const statuses = [];
+        const counter = {};
+
+        let day = new Date(start);
+        while (day <= end) {
+            let stat = "";
+            if (isOnLeave(member_projects, day)) {
+                stat = "On Leave";
+            }
+            else if (isOnTheBench(member_projects, day)) {
+                stat = "On the Bench";
+            }
+            else {
+                stat = "Assigned to Project";
+            }
+            statuses.push({ date: new Date(day), status: stat });
+            if (!counter[stat]) {
+                counter[stat] = 0;
+            }
+            counter[stat] += 1;
+            day.setDate(day.getDate() + 1);
+        }
+        console.log(counter);
+        return counter;
+    }
+    function isOnTheBench(member_projects, today) {
+        for (let i = 0; i < member_projects.length; i++) {
+            const project = member_projects[i];
+            if (isCurrentProject(project.start_date, project.end_date, today)) {
+                return false;
+            }
+        }
+        return true;
+    }
+    function isOnLeave(member_projects, today) {
+        const proj_map = <%= Project.all.index_by(&:id).to_json.html_safe %>
+        for (let i = 0; i < member_projects.length; i++) {
+            const assignment = member_projects[i];
+            const proj_name = proj_map[assignment.project_id].name;
+            if (proj_name === "Annual Leave" && isCurrentProject(assignment.start_date, assignment.end_date, today)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    function isCurrentProject(startDate, endDate, today) {
+        const start = new Date(startDate);
+        const end = new Date(endDate);
+        return today >= start && today <= end;
+    }
+</script>
+
+<ul>
+    <% @practice.members.each do |member| %>
+        <li><%= link_to member.name, show_member_path(member), data: {turbo: false} %>, <%= member.role %>
+            <% if @practice.lead == member %>
+                (Practice Lead)
+            <% end %>
+            <div id="bench<%= member.id %>"></div>
+        </li>
+        <script type="text/javascript">
+            document.getElementById("bench<%= member.id %>").innerHTML = "<ul>" +
+            Object.entries(
+                statusByDates(<%=member.member_projects.to_json.html_safe %>,
+                    <%= @start_date.to_json.html_safe %>,
+                    <%= @end_date.to_json.html_safe %>
+                )
+            ).map(([stat, num]) => 
+                "<li>" + stat + ": " + num + " days</li>"            
+            ).join('') + "</ul>";
+        </script>
+    <% end %>
+</ul>

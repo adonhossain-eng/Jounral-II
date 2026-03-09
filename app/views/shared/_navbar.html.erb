@@ -6,7 +6,7 @@
    </a>
 
    <div class="nav-item">
-     <%= link_to "Feed", root_path, class: "nav-link active" %>
+     <%= link_to "Feed", updates_path, class: "nav-link active" %>
    </div>
    <div class="nav-item">
      <%= link_to "Clients", clients_path, class: "nav-link active" %>
@@ -19,6 +19,17 @@
    </div>
    <div class="nav-item">
      <%= link_to "Practices", practices_path, class: "nav-link active" %>
+   </div>
+    <% if user_signed_in? %>
+        <div class="nav-item">
+          <p class="nav-link active"><%= current_user.name %></p>
+        </div>
+        <div class="nav-item">
+          <%= link_to "Logout", destroy_user_session_path, data: {turbo_method: :delete}, class: "nav-link active" %>
+        </div>
+      <% else %>
+        <%= link_to "Login", new_user_session_path, class: "nav-link active" %>
+      <% end %>
    </div>
 
  </div>

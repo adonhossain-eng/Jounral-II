@@ -1,12 +1,18 @@
+<script type="text/javascript">
+    document.title = "All Members - Practice Hub";
+</script>
+
 <div>
     <h1 style="text-align: center;">All Members</h1>
-    <%= link_to "Add New Member", new_member_path, class: "btn btn-light" %>
+    <%= link_to "Add New Member", new_member_path, class: "btn btn-dark" %>
+    <p>Filter (coming soon...)</p>
     <table class="table table-striped">
         <thead>
             <tr>
                 <th>Name</th>
                 <th>Email</th>
                 <th>CV</th>
+                <th>Level</th>
                 <th>Role</th>
                 <th>Line Manager</th>
                 <th>Practice</th>
@@ -18,16 +24,32 @@
             <tr>
                 <td><%= member.name %></td>
                 <td><%= member.email %></td>
-                <td><%= link_to "CV", member.cv_link %></td>
+                <% if member.cv_link? %>
+                    <td><%= link_to "CV", member.cv_link %></td>
+                <% else %>
+                    <td>N/A</td>
+                <% end %>
+                <td><%= Level.find_by(id: member.level_id).name if member.level_id %></td>
                 <td><%= member.role %></td>
-                <td><%= member.manager_email %></td>
+                <% if member.manager_id? %>
+                    <td><%= member.manager.name %></td>
+                <% else %>
+                    <td>N/A</td>
+                <% end %>
                 <% if member.practice %>
                     <td><%= member.practice.name %></td>
                 <% else %>
                     <td>N/A</td>
                 <% end %>
                 <td><%= link_to "View", show_member_path(member), class: "btn btn-primary" %></td>
-                <td><%= link_to "Edit", edit_member_path(member), class: "btn btn-warning", data: {turbo: false} %></td>
+                
+                <% can_edit = member == current_user.member || current_user.member.level.name == "__SUPER__" \
+                    || current_user.member == member.manager %>
+                <% if can_edit %>
+                    <td><%= link_to "Edit", edit_member_path(member), class: "btn btn-warning", data: {turbo: false} %></td>
+                <% else %>
+                    <td></td>
+                <% end %>
             <% end %>
             </tr>
 

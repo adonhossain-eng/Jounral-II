@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_12_03_171405) do
+ActiveRecord::Schema[7.2].define(version: 2025_12_11_115027) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -50,9 +50,10 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_03_171405) do
     t.datetime "updated_at", null: false
   end
 
-  create_table "entries", force: :cascade do |t|
-    t.string "title"
-    t.text "content"
+  create_table "levels", force: :cascade do |t|
+    t.string "name"
+    t.integer "rank"
+    t.text "perms_str"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
@@ -72,11 +73,17 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_03_171405) do
     t.string "email"
     t.string "name"
     t.string "role"
-    t.string "manager_email"
     t.string "cv_link"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "practice_id"
+    t.bigint "manager_id"
+    t.string "image"
+    t.bigint "user_id"
+    t.bigint "level_id"
+    t.index ["level_id"], name: "index_members_on_level_id"
+    t.index ["manager_id"], name: "index_members_on_manager_id"
+    t.index ["user_id"], name: "index_members_on_user_id"
   end
 
   create_table "practices", force: :cascade do |t|
@@ -84,30 +91,59 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_03_171405) do
     t.text "description"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "lead_id"
+    t.index ["lead_id"], name: "index_practices_on_lead_id"
   end
 
   create_table "projects", force: :cascade do |t|
     t.string "name"
     t.text "overview"
-    t.string "lead_email"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "client_id"
+    t.boolean "confidential", default: false
+    t.bigint "lead_id"
+    t.date "start_date"
+    t.date "end_date"
   end
 
   create_table "updates", force: :cascade do |t|
     t.string "title"
-    t.string "author_email"
-    t.string "project"
     t.text "content"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "project_id"
+    t.bigint "member_id"
+    t.index ["member_id"], name: "index_updates_on_member_id"
+    t.index ["project_id"], name: "index_updates_on_project_id"
+  end
+
+  create_table "users", force: :cascade do |t|
+    t.string "email", default: "", null: false
+    t.string "encrypted_password", default: "", null: false
+    t.string "reset_password_token"
+    t.datetime "reset_password_sent_at"
+    t.datetime "remember_created_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "provider"
+    t.string "uid"
+    t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["provider", "uid"], name: "index_users_on_provider_and_uid", unique: true
+    t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "member_projects", "members"
   add_foreign_key "member_projects", "projects"
+  add_foreign_key "members", "levels"
+  add_foreign_key "members", "members", column: "manager_id"
   add_foreign_key "members", "practices"
+  add_foreign_key "members", "users"
+  add_foreign_key "practices", "members", column: "lead_id"
   add_foreign_key "projects", "clients"
+  add_foreign_key "projects", "members", column: "lead_id"
+  add_foreign_key "updates", "members"
+  add_foreign_key "updates", "projects"
 end

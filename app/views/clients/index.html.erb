@@ -1,10 +1,17 @@
+<script type="text/javascript">
+    document.title = "All Clients - Practice Hub";
+</script>
+
 <div>
     <h1 style="text-align: center;">All Clients</h1>
-    <%= link_to "Create new entry", new_client_path, class: "btn btn-light" %>
+    <% can_add = current_user.member.level.name == "__SUPER__" # || we are an account manager %>
+    <% if can_add %>
+        <%= link_to "Add New Client", new_client_path, class: "btn btn-dark" %>
+    <% end %>
     <table class="table table-striped">
         <thead>
             <tr>
-                <th></th>
+                <th>Logo</th>
                 <th>Name</th>
                 <th>Actions</th>
             </tr>
@@ -12,10 +19,19 @@
         <tbody>
             <% @clients.each do |client| %>
             <tr>
-                <td><%= image_tag client.image, style: 'max-width: 100px;' %></td>
+                <% if client.image? %>
+                    <td><%= image_tag client.image, style: 'max-width: 100px;', alt: "client logo" %></td>
+                <% else %>
+                    <td></td>
+                <% end %>
                 <td><%= client.name %></td>
                 <td><%= link_to "View", show_client_path(client), class: "btn btn-primary" %></td>
-                <td><%= link_to "Edit", edit_client_path(client), class: "btn btn-warning", data: {turbo: false} %></td>
+                <% can_edit = current_user.member.level.name == "__SUPER__" # || we are an account manager %>
+                <% if can_edit %>
+                    <td><%= link_to "Edit", edit_client_path(client), class: "btn btn-warning", data: {turbo: false} %></td>
+                <% else %>
+                    <td></td>
+                <% end %>
             <% end %>
             </tr>
 

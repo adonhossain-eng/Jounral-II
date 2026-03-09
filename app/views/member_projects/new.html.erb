@@ -1,3 +1,7 @@
+<script type="text/javascript">
+    document.title = "Assign Project to Member";
+</script>
+
 <div>
     <h1 style="text-align: center;">Assign Project to Member</h1>
     <%= form_with(model: @member_project) do |form| %>
@@ -8,7 +12,8 @@
                 @members,
                 :id,
                 :name,
-                { prompt: "Select a Member" },
+                { prompt: "Select a Member",
+                  selected: params[:member_id] },
                 { class: "form-control" }
             ) %>
 
@@ -18,15 +23,16 @@
                 @projects,
                 :id,
                 :name,
-                { prompt: "Select a Project" },
+                { prompt: "Select a Project",
+                  selected: params[:project_id] },
                 { class: "form-control" }
             ) %>
 
             <%= form.label :start_date %>
-            <%= form.date_field :start_date, class: "form-control" %>
+            <%= form.date_field :start_date, class: "form-control", :required => true %>
 
             <%= form.label :end_date %>
-            <%= form.date_field :end_date, class: "form-control" %>
+            <%= form.date_field :end_date, class: "form-control", :required => true %>
         </div>
         <br>
         <div class="form-group">

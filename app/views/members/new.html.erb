@@ -1,21 +1,47 @@
+<script type="text/javascript">
+    document.title = "New Member - Practice Hub";
+</script>
+
 <div>
     <h1 style="text-align: center;">New Member</h1>
     <%= form_with(model: @member) do |form| %>
         <div class="form-group">
             <%= form.label :name %>
-            <%= form.text_field :name, class: "form-control" %>
+            <%= form.text_field :name, class: "form-control", :required => true %>
 
             <%= form.label :email %>
-            <%= form.text_field :email, class: "form-control" %>
+            <%= form.text_field :email, class: "form-control", :required => true %>
 
-            <%= form.label :cv_link %>
+            <%= form.label :image %> (Optional)
+            <%= form.file_field :image, class: "form-control", accept: "image/png, image/jpg, image/jpeg" %>
+
+            <%= form.label :cv_link %> (Optional)
             <%= form.text_field :cv_link, class: "form-control" %>
 
-            <%= form.label :role %>
-            <%= form.text_field :role, class: "form-control" %>
+            <%= form.label :level_id %>
+            <%= form.collection_select(
+                :level_id,
+                Level.where.not(id: 1),
+                :id,
+                :name,
+                { prompt: "Select Level" },
+                { class: "form-control category-select" }
+            ) %>
 
-            <%= form.label :manager_email %>
-            <%= form.text_field :manager_email, class: "form-control" %>
+            <%= form.label :role %>
+            <%= form.text_field :role, class: "form-control", :required => true %>
+
+            <% comparison_rank = @member.persisted? && @member.level ? @member.level.rank : 1 %>
+            <%= form.label :manager_id %>
+            <%= form.collection_select(
+                :manager_id,
+                Member.joins(:level)
+                    .where("levels.rank > ?", comparison_rank),
+                :id,
+                :name,
+                { prompt: "Select Manager" },
+                { class: "form-control category-select" }
+            ) %>
 
             <%= form.label :practice_id %>
             <%= form.collection_select(

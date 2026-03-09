@@ -1,22 +1,23 @@
+<script type="text/javascript">
+    document.title = "New Client - Practice Hub";
+</script>
+
 <div>
-    <h1 style="text-align: center;">New Entry</h1>
+    <h1 style="text-align: center;">New Client</h1>
     <%= form_with(model: @client) do |form| %>
         <div class="form-group">
             <%= form.label :name %>
-            <%= form.text_field :name, class: "form-control" %>
-        </div>
+            <%= form.text_field :name, class: "form-control", :required => true %>
         <br>
-        <div class="form-group">
             <%= form.label :image %>
-            <%= form.file_field :image, accept: 'image/png,image/gif,image/jpeg' %>
-        </div>
-        <div class="form-group">
+            <%= form.file_field :image, accept: 'image/png,image/gif,image/jpeg', :required => true %>
+        <br>
             <%= form.label :overview %>
-            <%= form.text_area :overview, class: "form-control" %>
+            <%= form.text_area :overview, class: "form-control", :required => true %>
         </div>
         <br>
         <div class="form-group">
-            <%= form.submit "Add Client", class: "btn btn-primary" %>
+            <%= form.submit "Add Client", class: "btn btn-primary", :required => true %>
         </div>
         <br>
     <% end %>

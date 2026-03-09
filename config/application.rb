@@ -6,6 +6,11 @@ require "rails/all"
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
+if Rails.env.development? || Rails.env.test?
+  require 'dotenv'
+  Dotenv.load(Bundler.root.join('.env'))
+end
+
 module JournalIi
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
@@ -23,5 +28,14 @@ module JournalIi
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
+    # 
+    #config.to_prepare do
+    #  Devise.setup do |config|
+    #    config.omniauth :google_oauth2, 
+    #                    ENV.fetch('GOOGLE_CLIENT_ID'), 
+    #                    ENV.fetch('GOOGLE_CLIENT_SECRET'),
+    #                    { scope: 'email, profile' }
+    #  end
+    #end
   end
 end

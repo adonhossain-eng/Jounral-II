@@ -1,21 +1,34 @@
+<script type="text/javascript">
+    document.title = "All Practices - Practice Hub";
+</script>
 <div>
     <h1 style="text-align: center;">All Practices</h1>
-    <%= link_to "Add New Practice", new_practice_path, class: "btn btn-light" %>
+    <% can_add = current_user.member.level.name == "__SUPER__" # || we are an account manager %>
+    <% if can_add %>
+        <%= link_to "Add New Practice", new_practice_path, class: "btn btn-dark" %>
+    <% end %>
     <table class="table table-striped">
         <thead>
             <tr>
                 <th>Name</th>
                 <th>Description</th>
+                <th>Lead</th>
                 <th>Actions</th>
             </tr>
         </thead>
         <tbody>
             <% @practices.each do |pract| %>
+            <% can_edit = current_user.member == pract.lead || current_user.member.level.name == "__SUPER__" %>
             <tr>
                 <td><%= pract.name %></td>
                 <td><%= pract.description %></td>
+                <td><%= pract.lead ? pract.lead.name : "No Lead Assigned" %></td>
                 <td><%= link_to "View", show_practice_path(pract), class: "btn btn-primary" %></td>
-                <td><%= link_to "Edit", edit_practice_path(pract), class: "btn btn-warning", data: {turbo: false} %></td>
+                <% if can_edit %>
+                    <td><%= link_to "Edit", edit_practice_path(pract), class: "btn btn-warning", data: {turbo: false} %></td>
+                <% else %>
+                    <td></td>
+                <% end %>
             <% end %>
             </tr>
 

@@ -1,12 +1,26 @@
+<script type="text/javascript">
+    document.title = "Edit Practice - <%= @practice.name %>";
+</script>
+
 <div>
     <h1 style="text-align: center;">Edit Practice Details</h1>
     <%= form_with(model: @practice) do |form| %>
         <div class="form-group">
             <%= form.label :name %>
-            <%= form.text_field :name, class: "form-control" %>
+            <%= form.text_field :name, class: "form-control", :required => true %>
 
             <%= form.label :description %>
-            <%= form.text_field :description, class: "form-control" %>
+            <%= form.text_field :description, class: "form-control", :required => true %>
+
+            <%= form.label :lead_id %>
+            <%= form.collection_select(
+                :lead_id,
+                Member.where(practice_id: @practice.id),
+                :id,
+                :name,
+                { prompt: "Select Practice Lead" },
+                { class: "form-control category-select" }
+            ) %>
         </div>
 
         <br>
@@ -16,4 +30,9 @@
         <br>
     <% end %>
     <a href="<%= practices_path %>" style="margin-top: 20px;">&#8617; Back to All Practices</a>
+    <br>
+    <h2>DANGER ZONE:</h2>
+    <br>
+    <%= button_to "Delete Practice", @practice, method: :delete, class: "btn btn-danger",
+     data: {turbo_confirm: "Are you sure you want to delete this?"}  %>
 </div>

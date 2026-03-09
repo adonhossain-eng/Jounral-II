@@ -1,27 +1,31 @@
 <div>
-    <h1 style="text-align: center;">All Clients</h1>
-    <%= link_to "Create new entry", new_client_path, class: "btn btn-light" %>
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            <% @clients.each do |client| %>
-            <tr>
-                <td><%= client.name %></td>
-                <td><%= link_to "View", show_client_path(client), class: "btn btn-primary" %></td>
-                <td><%= link_to "Edit", edit_client_path(client), class: "btn btn-warning", data: {turbo: false} %></td>
+    <h1 style="text-align: center;">Feed</h1>
+    <%= link_to "Create New Post", new_update_path, class: "btn btn-dark" %>
+    <p>Filter (coming soon...)</p>
+    <div style="margin-top: 20px;">
+        <% if @updates.any? %>
+            <% @updates.each do |update| %>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title"><%= update.title %></h5>
+                        <% if update.project.present? %>
+                            <h6 class="card-subtitle mb-2 text-muted">
+                                Project: <%= link_to update.project.name, project_path(update.project) %>
+                            </h6>
+                        <% end %>
+                        <p class="card-text"><%= update.content %></p>
+                        <p class="card-text">
+                            <small class="text-muted">
+                                Posted by <%= link_to update.member.name, show_member_path(update.member) %>
+                                on <%= update.created_at.strftime("%B %d, %Y at %I:%M %p") %>
+                            </small>
+                        </p>
+                        <%= link_to "See more", show_update_path(update), class: "btn btn-secondary" %>
+                    </div>
+                </div>
             <% end %>
-            </tr>
-
-            <% if @clients.length == 0 %>
-                <tr>
-                    <td colspan="3" style="text-align: center;">No entries found.</td>
-                </tr>
-            <% end %>
-        </tbody>
-    </table>
+        <% else %>
+            <h2>No updates available.</h2>
+        <% end %>
+    </div>
 </div>

@@ -1,14 +1,23 @@
-<div style="border: 5px solid #ccc; padding: 20px; border-radius: 10px;">
-    <div style="margin: 20px; text-align: center;">
-        <h2><%= @client.name %></h2>
-        <p><%= @client.overview %></p>
-        <br>
-        <p><em>Last updated: <%= @client.updated_at %></em></p>
+<div style="border: 5px solid #ccc; padding: 20px; border-radius: 10px;" class="container">
+    <div class="row">
+        <div style="margin: 20px;" class="col-md-6">
+            <h1><%= @update.title %></h1>
+            <p><%= @update.content %></p>
+            <% if @update.project %>
+                <p>Associated Project: <%= link_to @update.project.name, project_path(@update.project) %></p>
+            <% end %>
+            <p><small class="text-muted">Posted by <%= link_to @update.member.name, show_member_path(@update.member) %>
+            on <%= @update.created_at.strftime("%B %d, %Y at %I:%M %p") %></small></p>
+            <br>
+            <p><em>Last updated: <%= @update.updated_at %></em></p>
+        </div>
+
+        <div class="col-md-5">
+            <h2>Comments</h2>
+            <p>Coming soon...</p>
+        </div>
     </div>
 
-    <a href="<%= clients_path %>" style="margin-top: 20px;">&#8617; Back to Entries</a>
+    <a href=<%= updates_path %> style="margin-top: 20px;">&#8617; Back to Entries</a>
     <br>
-    <p>DANGER ZONE:</p>
-    <br>
-    <%= button_to "Delete Client", @client, method: :delete, class: "btn btn-danger" %>
 </div>

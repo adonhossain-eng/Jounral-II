@@ -29,8 +29,6 @@ gem "jbuilder"
 gem "sassc-rails"
 gem "bootstrap", "~> 5.3.0"
 
-gem "image_processing", "~> 1.2"
-
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ mswin mswin64 mingw x64_mingw jruby ]
 
@@ -38,7 +36,15 @@ gem "tzinfo-data", platforms: %i[ mswin mswin64 mingw x64_mingw jruby ]
 gem "bootsnap", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-# gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 1.2"
+
+# Needed for the accounts system
+gem "devise"
+gem "omniauth"
+gem "omniauth-google-oauth2"
+
+# Load environment variables from .env for development and test environments
+gem 'dotenv-rails', require: 'dotenv/rails-now', groups: [:development, :test]
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem

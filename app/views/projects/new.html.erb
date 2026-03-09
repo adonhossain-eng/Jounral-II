@@ -1,15 +1,26 @@
+<script type="text/javascript">
+    document.title = "New Project - Practice Hub";
+</script>
+
 <div>
     <h1 style="text-align: center;">New Project</h1>
     <%= form_with(model: @project) do |form| %>
         <div class="form-group">
             <%= form.label :name %>
-            <%= form.text_field :name, class: "form-control" %>
+            <%= form.text_field :name, class: "form-control", :required => true %>
        
             <%= form.label :overview %>
-            <%= form.text_area :overview, class: "form-control" %>
+            <%= form.text_area :overview, class: "form-control", :required => true %>
 
-            <%= form.label :lead_email %>
-            <%= form.text_field :lead_email, class: "form-control" %>
+            <%= form.label :lead_id %>
+            <%= form.collection_select(
+                :lead_id,
+                Member.all,
+                :id,
+                :name,
+                { prompt: "Select a Lead" },
+                { class: "form-control" }
+            ) %>
 
             <%= form.label :client_id, "Client" %>
             <%= form.collection_select(
@@ -27,5 +38,5 @@
         </div>
         <br>
     <% end %>
-    <a href="<%= clients_path %>" style="margin-top: 20px;">&#8617; Back to All Clients</a>
+    <a href="<%= projects_path %>" style="margin-top: 20px;">&#8617; Back to All Projects</a>
 </div>

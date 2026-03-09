@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <title><%= content_for(:title) || "Journal Ii" %></title>
+    <title><%= content_for(:title) || "Practice Hub" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
@@ -17,6 +17,8 @@
   </head>
 
   <body>
+    <p><%= notice %></p>
+    <p><%= alert %></p>
     <%= render '/shared/navbar'%>
     <div class="container mt-4">
       <%= yield %>

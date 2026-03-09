@@ -1,8 +1,12 @@
+<script type="text/javascript">
+    document.title = "Edit Assignment - <%= @member_project.member.name %> on <%= @member_project.project.name %>";
+</script>
+
 <div>
     <h1 style="text-align: center;">Edit Member Project Assignment</h1>
     <%= form_with(model: @member_project) do |form| %>
         <div class="form-group:">
-            <h3><%= @member_project.member.name %> has been assigned to work on: <% @member_project.project.name %> </h3>
+            <h3><%= @member_project.member.name %> has been assigned to work on: <%= @member_project.project.name %> </h3>
 
             <%= form.label :start_date, :required => true %>
             <%= form.date_field :start_date, class: "form-control" %>
@@ -15,6 +19,6 @@
             <%= form.submit "Submit Changes", class: "btn btn-primary" %>
         </div>
         <br>
-        <%= button_to "Delete Assignment", @member_project, method: :delete %>
     <% end %>
+    <%= button_to "Delete Assignment", @member_project, method: :delete, class: "btn btn-danger" %>
 </div>

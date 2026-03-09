@@ -1,12 +1,26 @@
+<script type="text/javascript">
+    document.title = "New Practice - Practice Hub";
+</script>
+
 <div>
     <h1 style="text-align: center;">New Practice</h1>
     <%= form_with(model: @practice) do |form| %>
         <div class="form-group">
             <%= form.label :name %>
-            <%= form.text_field :name, class: "form-control" %>
+            <%= form.text_field :name, class: "form-control", :required => true %>
 
             <%= form.label :description %>
-            <%= form.text_field :description, class: "form-control" %>
+            <%= form.text_field :description, class: "form-control", :required => true %>
+
+            <%= form.label :lead_id %>
+            <%= form.collection_select(
+                :lead_id,
+                Member.all,
+                :id,
+                :name,
+                { prompt: "Select Practice Lead" },
+                { class: "form-control category-select" }
+            ) %>
         </div>
 
         <br>
